@@ -1,0 +1,21 @@
+sql/STRUCTURE DE LA BD
+├── database.sql # Structure principale + données de base
+├── install.php # Script d'installation automatique
+├── migrations/ # Migrations de schéma
+│ ├── 001_create_initial_tables.sql
+│ ├── 002_add_product_attributes.sql
+│ └── ...
+├── seeds/ # Données de test
+│ ├── 01_test_users.sql
+│ ├── 02_test_products.sql
+│ └── ...
+├── utilities/ # Scripts utilitaires
+│ ├── backup_database.sql
+│ ├── cleanup_old_data.sql
+│ └── database_optimization.sql
+└── config/
+└── database_config.sql # Configuration MySQL
+
+
+ Methode d'installation manuelle de la base de donnees sur MYSQL
+ 

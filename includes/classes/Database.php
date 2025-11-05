@@ -1,11 +1,19 @@
 <?php
-require_once(__DIR__ . '/../config/database_config.php');
+include_once __DIR__ . '/../../config/config.php';
 class Database {
-    private $host = DB_HOST;
-    private $db_name = DB_NAME;
-    private $username = DB_USER;
-    private $password = DB_PASS;
+    private $host;
+    private $db_name;
+    private $username;
+    private $password;
     public $conn;
+
+    public function __construct() {
+        // Safely load DB settings from config constants if they are defined
+        $this->host     = defined('DB_HOST') ? constant('DB_HOST') : null;
+        $this->db_name  = defined('DB_NAME') ? constant('DB_NAME') : null;
+        $this->username = defined('DB_USER') ? constant('DB_USER') : null;
+        $this->password = defined('DB_PASS') ? constant('DB_PASS') : null;
+    }
 
     public function getConnection() {
         $this->conn = null;
